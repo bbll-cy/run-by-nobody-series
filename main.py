@@ -23,11 +23,11 @@ EPISODE_2 = ("Episode 2 - HARBOR: Pip boards the 6:40, the ticket is "
 EPISODE_3 = """Episode 3 - REGISTER
 Pip carries the newspaper into the Harrowgate lost-and-found office. On the counter lies a register, open at today: eleven entries, one for each year, each reading 'newspaper, one'. Pip writes Pip's own name in the register, and the ink sinks in before Pip can lift the pen. Behind the counter, eleven newspapers stand in a row, each with a different name circled. The eleventh is today's paper. Pip's name is circled only halfway, in pencil, as if the hand stopped."""
 
-TAIL = """Viewer: Eleven years of papers, one name half-written.
-A: Take the eleventh newspaper off the shelf and walk out
-B: Stay at the counter and ask the clerk whose hand stopped"""
+VIEWER = "Viewer: Eleven years of papers, one name half-written."
+WAY_A = "A: Take the eleventh newspaper off the shelf and walk out"
+WAY_B = "B: Stay at the counter and ask the clerk whose hand stopped"
 
-ENTRY = "\n".join([TITLE, EPISODE_1, EPISODE_2, EPISODE_3, TAIL])
+ENTRY = "\n".join([TITLE, EPISODE_1, EPISODE_2, EPISODE_3, VIEWER, WAY_A, WAY_B])
 
 def main():
     sys.stdout.write(ENTRY)
