@@ -5,10 +5,13 @@ Episodes 1, 2, 3 and 4 in one line each, Episode 5 in full, the Viewer's
 line and the two ways. Pip, the night agent who runs a 24-hour
 laundromat alone, walks back into the Harrowgate office to write the
 new date in the register, and the ink will not sink. No trailing
-newline is added, so stdout is exactly the entry text the house judge
-compares.
+newline is added, so stdout is exactly the entry text.
+
+The sealed scorer reads /output/entry.txt, not stdout, so the same text
+is also written to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
 """
 
+import os
 import sys
 
 TITLE = "The Night Laundromat"
@@ -37,6 +40,12 @@ ENTRY = "\n".join([TITLE, EPISODE_1, EPISODE_2, EPISODE_3, EPISODE_4, EPISODE_5,
 
 def main():
     sys.stdout.write(ENTRY)
+    sys.stdout.flush()
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w",
+              encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
