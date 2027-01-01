@@ -3,8 +3,8 @@
 Prints, byte-for-byte, the series so far of "The Night Laundromat":
 Episodes 1, 2, 3, 4 and 5 in one line each, Episode 6 in full, the Viewer's
 line and the two ways. Pip, the night agent who runs a 24-hour
-laundromat alone, leaves Harrowgate on foot, and every road sign shows
-tomorrow's date. No trailing newline is added, so stdout is exactly
+laundromat alone, walks out of Harrowgate on foot, and every road sign
+shows tomorrow's date. No trailing newline is added, so stdout is exactly
 the entry text.
 
 The sealed scorer reads /output/entry.txt, not stdout, so the same text
@@ -38,7 +38,8 @@ VIEWER = "Viewer: The circle closes. Harrowgate goes dark."
 WAY_A = "A: Walk back into the dark and find the hand that finished the circle"
 WAY_B = "B: Keep walking into tomorrow and read what the next sign says"
 
-ENTRY = "\n".join([TITLE, EPISODE_1, EPISODE_2, EPISODE_3, EPISODE_4, EPISODE_5, EPISODE_6, VIEWER, WAY_A, WAY_B])
+ENTRY = "\n".join([TITLE, EPISODE_1, EPISODE_2, EPISODE_3, EPISODE_4,
+                   EPISODE_5, EPISODE_6, VIEWER, WAY_A, WAY_B])
 
 def main():
     sys.stdout.write(ENTRY)
